@@ -69,6 +69,8 @@ h1 em{font-style:normal;color:var(--gold)}
 .env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.3,1);z-index:3}
 .env svg.seal{position:absolute;inset:auto;left:50%;top:56%;width:23%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:transform .35s,opacity .35s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .env.open{animation:none}
+.seed{position:fixed;width:11px;height:14px;margin:-7px 0 0 -5.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 34% 28%,#ffc2bd 0 12%,#e8283f 38%,#8e0b20 100%);box-shadow:0 1px 3px rgba(60,0,10,.35);pointer-events:none;z-index:8;will-change:transform}
+.seed.gold{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(242,196,109,.9);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .env.open svg.seal{transform:translate(-50%,-50%) scale(1.3);opacity:0}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .letter{transform:translateY(-62%);color:var(--red)}
@@ -129,7 +131,7 @@ h1 em{font-style:normal;color:var(--gold)}
 <section id="gift" class="screen" aria-labelledby="h">
   <span class="moon" aria-hidden="true"></span>
   <span class="seeds" aria-hidden="true"></span>
-  <div class="brand"><img src="logo.png" alt="" width="40" height="40"><span>هنرستان آینده برتر</span></div>
+  <div class="brand"><img src="logo.webp" alt="" width="40" height="40"><span>هنرستان آینده برتر</span></div>
   <p class="eyebrow">شب یلدا ۱۴۰۵</p>
   <h1 id="h">یه هدیه‌ی <em>یلدایی</em> برات داریم</h1>
   <p class="sub">توی بلندترین شب سال، یه فال حافظ برات کنار گذاشتیم.<br>اول یه نیت کن، بعد پاکت رو باز کن.</p>
@@ -158,7 +160,7 @@ h1 em{font-style:normal;color:var(--gold)}
       <button class="b b2" id="share"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>این هدیه رو برای دوستت بفرست</button>
       <button class="b b3" id="again"><svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-redo"/></svg>یه نیت دیگه دارم</button>
     </div>
-    <a class="foot" href="https://instagram.com/future.art.academy" target="_blank" rel="noopener"><img src="logo.png" alt="" width="30" height="30">هنرستان آینده برتر · <bdi dir="ltr">@future.art.academy</bdi></a>
+    <a class="foot" href="https://instagram.com/future.art.academy" target="_blank" rel="noopener"><img src="logo.webp" alt="" width="30" loading="lazy" height="30">هنرستان آینده برتر · <bdi dir="ltr">@future.art.academy</bdi></a>
   </div>
 </section>
 </main>
@@ -169,7 +171,16 @@ const FAL=[{"n": 255, "url": "https://ganjoor.net/hafez/ghazal/sh255", "v": ["ی
 const $=s=>document.querySelector(s);
 const FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 let cur=null;
-const frame=new Image();frame.src='frame.webp';const logo=new Image();logo.src='logo.png';
+const frame=new Image(),logo=new Image();
+function warm(){if(frame.src)return;frame.src='frame.webp';logo.src='logo.webp'}
+addEventListener('load',()=>setTimeout(warm,200));
+function burst(){if(RM)return;const r=$('#env svg.seal').getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,H=innerHeight;
+ navigator.vibrate&&navigator.vibrate(25);
+ for(let i=0;i<34;i++){const d=document.createElement('i'),gold=i%5===0;d.className=gold?'seed gold':'seed';
+  const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.25,v=260+Math.random()*340,vx=Math.cos(a)*v,vy=Math.sin(a)*v,g=900,T=(1.5+Math.random()*.9),rot=(Math.random()-.5)*900,sc=.7+Math.random()*.6;
+  d.style.left=x0+'px';d.style.top=y0+'px';document.body.appendChild(d);
+  const k=[];for(let j=0;j<=8;j++){const t=T*j/8;k.push({transform:`translate(${vx*t}px,${vy*t+g*t*t/2}px) rotate(${rot*j/8}deg) scale(${sc})`,opacity:j<6?1:j===8?0:.8})}
+  d.animate(k,{duration:T*1000,easing:'linear',delay:Math.random()*90}).onfinish=()=>d.remove()}}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
 function pick(){let i;do{i=Math.floor(Math.random()*FAL.length)}while(FAL.length>1&&cur&&FAL[i]===cur);cur=FAL[i];
  let h='<div class="kick">هدیه‌ی هنرستان آینده برتر</div><h2 class="ttl">فال حافظ شب یلدا</h2><div class="num">غزل شماره‌ی '+FA(cur.n)+'</div>';
@@ -177,7 +188,7 @@ function pick(){let i;do{i=Math.floor(Math.random()*FAL.length)}while(FAL.length
  h+=`<div class="tab"><h2>تعبیر فالت</h2><p>${cur.t}</p></div><a class="src" href="${cur.url}" target="_blank" rel="noopener">متن کامل غزل در گنجور<svg class="ico" aria-hidden="true" style="width:14px;height:14px"><use href="#i-ext"/></svg></a>`;
  $('#card').innerHTML=h}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function openEnv(){const e=$('#env');if(e.classList.contains('open'))return;pick();e.classList.add('open');
+function openEnv(){const e=$('#env');if(e.classList.contains('open'))return;warm();pick();e.classList.add('open');burst();
  const t1=RM?150:1300,t2=RM?300:1800;
  setTimeout(()=>{$('#gift').style.transition='opacity .5s';$('#gift').style.opacity=0},t1);
  setTimeout(()=>{$('#gift').style.display='none';$('#fal').style.display='block';scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#fal').classList.add('show');$('#card').setAttribute('tabindex','-1');$('#card').focus({preventScroll:true})}))},t2)}
@@ -202,7 +213,7 @@ function story(){const W=1080,H=1920,c=document.createElement('canvas');c.width=
  const lw=150;g.fillStyle='#fff';g.beginPath();g.arc(cx,175,lw/2+6,0,7);g.fill();g.drawImage(logo,cx-lw/2,175-lw/2,lw,lw*logo.height/logo.width);
  g.fillStyle='rgba(255,255,255,.94)';const pw=560;g.beginPath();g.roundRect(cx-pw/2,1745,pw,84,42);g.fill();g.fillStyle='#c8102e';g.font='700 32px V';g.direction='ltr';g.fillText('@future.art.academy',cx,1788);g.direction='rtl';
  return c}
-$('#save').addEventListener('click',async()=>{await document.fonts.ready;const c=story();
+$('#save').addEventListener('click',async()=>{warm();await document.fonts.ready;await Promise.all([frame.decode(),logo.decode()]).catch(()=>{});const c=story();
  c.toBlob(async b=>{const f=new File([b],'fal-yalda.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'فال یلدای من'});return}}catch(e){if(e.name==='AbortError')return}
   const u=URL.createObjectURL(b);$('#ovimg').src=u;$('#ov').style.display='flex';$('#ovc').focus();
