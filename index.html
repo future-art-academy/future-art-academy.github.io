@@ -1,143 +1,211 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>یه هدیه‌ی یلدایی برات داریم 🎁 | هنرستان آینده برتر</title>
-<meta name="description" content="فال حافظ شب یلدا، هدیه‌ی هنرستان آینده برتر">
+<title>یه هدیه‌ی یلدایی برات داریم | هنرستان آینده برتر</title>
+<meta name="description" content="فال حافظ شب یلدا؛ هدیه‌ی هنرستان آینده برتر. اول نیت کن، بعد پاکت رو باز کن.">
 <meta property="og:title" content="یه هدیه‌ی یلدایی برات داریم 🎁">
 <meta property="og:description" content="هنرستان آینده برتر · فال حافظ شب یلدا">
 <meta property="og:image" content="https://future-art-academy.github.io/og.jpg">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#2a0a14">
+<link rel="preload" href="Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:V;src:url(Vazirmatn-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:V;src:url(Vazirmatn-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:V;src:url(Vazirmatn-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:V;src:url(Vazirmatn-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
-:root{--red:#c8102e;--coral:#f0645a;--cream:#fff8f1;--ink:#3b1618}
+:root{
+ --red:#c8102e;--red-d:#8e0b20;--coral:#f0645a;--coral-ink:#b8352c;
+ --gold:#f2c46d;--gold-d:#c9963c;--cream:#fff8f1;--ink:#3b1618;--ink-2:#6b3a3a;
+ --night:#2a0a14;--night-2:#4a0f22;
+ --r-sm:10px;--r-md:16px;--r-lg:24px;
+ --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;font-family:V,Tahoma,sans-serif;color:var(--ink);background:var(--cream)}
+html,body{margin:0;font-family:V,Tahoma,sans-serif;color:var(--ink);background:var(--night)}
 button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .screen{min-height:100svh;min-height:100vh}
-/* ---------- gift ---------- */
-#gift{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 36px;
- background:radial-gradient(circle at 12% 18%,rgba(240,100,90,.16) 0 3px,transparent 4px) 0 0/34px 34px,radial-gradient(circle at 70% 60%,rgba(200,16,46,.10) 0 2.5px,transparent 3.5px) 0 0/27px 27px,var(--cream)}
-.brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px}
-.brand img{width:78px;height:78px}
-.brand span{font-weight:700;font-size:15px;color:var(--red)}
-h1{font-weight:800;font-size:clamp(24px,7vw,32px);color:var(--red);margin:0 0 6px}
-.sub{font-size:15px;line-height:1.9;margin:0 0 30px;color:#6b3a3a}
-.env{position:relative;width:min(78vw,320px);aspect-ratio:3/2.1;cursor:pointer;perspective:900px;margin:84px 0 26px;animation:bob 2.6s ease-in-out infinite}
+.ico{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- gift (شب یلدا) ---------- */
+#gift{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:max(28px,env(safe-area-inset-top)) 22px max(32px,env(safe-area-inset-bottom));color:var(--cream);
+ background:
+  radial-gradient(1.5px 1.5px at 12% 14%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 9%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 32%,#ffe7b8 50%,transparent 51%),
+  radial-gradient(1px 1px at 24% 41%,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 64% 22%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 72%,#ffe7b8 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 94% 78%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 40% 88%,#fff 50%,transparent 51%),
+  radial-gradient(ellipse 70% 45% at 50% 62%,rgba(200,16,46,.38),transparent 70%),
+  linear-gradient(180deg,var(--night) 0%,var(--night-2) 100%)}
+.moon{position:absolute;top:6%;left:9%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 8px 0 0 var(--gold);transform:rotate(-20deg);opacity:.9;filter:drop-shadow(0 0 18px rgba(242,196,109,.35))}
+.seeds{position:absolute;inset:auto 0 0 0;height:38%;pointer-events:none;opacity:.5;
+ background:radial-gradient(ellipse 3px 4px at 50% 50%,var(--coral) 60%,transparent 62%) 0 0/38px 34px,
+            radial-gradient(ellipse 2.5px 3.5px at 50% 50%,var(--red) 60%,transparent 62%) 17px 15px/38px 34px;
+ -webkit-mask:linear-gradient(transparent,#000 85%);mask:linear-gradient(transparent,#000 85%)}
+.brand{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:40px;background:rgba(255,248,241,.08);border:1px solid rgba(255,248,241,.16);margin-bottom:26px}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
+.brand span{font-weight:700;font-size:14px;color:var(--cream)}
+.eyebrow{position:relative;font-size:13px;font-weight:700;color:var(--gold);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.eyebrow::before,.eyebrow::after{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+h1{position:relative;font-weight:800;font-size:clamp(26px,7.4vw,36px);line-height:1.45;color:var(--cream);margin:0 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{position:relative;font-size:15.5px;line-height:2;margin:0;color:rgba(255,248,241,.82);text-wrap:balance}
+.stage{position:relative;margin:70px 0 22px}
+.stage::before{content:"";position:absolute;inset:-30% -18% -40%;background:radial-gradient(closest-side,rgba(242,196,109,.28),transparent);pointer-events:none}
+.env{position:relative;display:block;width:min(76vw,310px);aspect-ratio:3/2.1;cursor:pointer;perspective:900px;animation:bob 2.8s ease-in-out infinite;border-radius:12px}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
 .env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.env .letter{position:absolute;left:8%;right:8%;top:10%;height:80%;background:#fff;border:2px solid var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;
- font-weight:800;color:transparent;font-size:17px;transition:transform .8s cubic-bezier(.2,.8,.2,1) .45s,color .4s .7s;z-index:1}
+.env .letter{position:absolute;left:8%;right:8%;top:10%;height:80%;background:var(--cream);border:2px solid var(--gold-d);border-radius:6px;display:flex;align-items:center;justify-content:center;
+ font-weight:800;color:transparent;font-size:17px;transition:transform .8s var(--ease) .45s,color .4s .7s;z-index:1}
 .env .back{z-index:0}.env .front{z-index:2}
 .env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.3,1);z-index:3}
-.env svg.seal{position:absolute;inset:auto;left:50%;top:56%;width:22%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:transform .35s,opacity .35s}
+.env svg.seal{position:absolute;inset:auto;left:50%;top:56%;width:23%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:transform .35s,opacity .35s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .env.open{animation:none}
 .env.open svg.seal{transform:translate(-50%,-50%) scale(1.3);opacity:0}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .letter{transform:translateY(-62%);color:var(--red)}
-.hint{font-size:14px;color:var(--red);font-weight:700;display:flex;align-items:center;gap:6px;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
+.cta{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border:0;border-radius:40px;background:var(--gold);color:var(--night);font-size:16px;font-weight:800;cursor:pointer;
+ box-shadow:0 8px 24px rgba(242,196,109,.25);transition:transform .2s var(--ease),box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,196,109,.35)}
+.cta:active{transform:translateY(1px)}
+.steps{position:relative;list-style:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0;margin:26px 0 0;font-size:12.5px;color:rgba(255,248,241,.72)}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"";width:14px;height:1px;background:rgba(255,248,241,.35);margin-inline-end:2px}
+.steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(242,196,109,.16);color:var(--gold);font-size:11.5px}
+
 /* ---------- fal ---------- */
-#fal{display:none;position:relative}
+#fal{display:none;position:relative;background:#fff}
 #fal .bgimg{position:fixed;inset:0;background:url(frame.webp) center/cover no-repeat #fff;z-index:0}
-#fal .wrap{position:relative;z-index:1;padding:18vh 0 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.card{width:min(88vw,430px);background:#fff;border:2px solid var(--red);padding:24px 18px 20px;text-align:center;box-shadow:0 10px 40px rgba(120,0,20,.12);opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+#fal .wrap{position:relative;z-index:1;padding:16vh 0 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.card{width:min(88vw,430px);background:#fff;border:2px solid var(--red);border-radius:var(--r-sm);padding:26px 20px 20px;text-align:center;box-shadow:0 18px 50px rgba(120,0,20,.16);opacity:0;transform:translateY(24px);transition:.7s var(--ease)}
 .show .card{opacity:1;transform:none}
-.kick{font-size:13px;font-weight:700;color:var(--coral);letter-spacing:0}
-.ttl{font-size:21px;font-weight:800;color:var(--red);margin:2px 0 14px}
-.beyt{margin:0 0 10px;font-weight:500;font-size:clamp(14.5px,4.1vw,17px);line-height:2}
+.kick{font-size:13px;font-weight:700;color:var(--coral-ink)}
+.ttl{font-size:22px;font-weight:800;color:var(--red);margin:2px 0 4px}
+.num{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fdeee9;border-radius:20px;padding:3px 12px;margin-bottom:16px}
+.beyt{margin:0 0 10px;font-weight:500;font-size:clamp(15px,4.2vw,17px);line-height:2.05}
 .beyt p{margin:0}
 .sep{color:var(--coral);font-size:12px;margin:-4px 0 6px}
-.tab{border-top:1.5px dashed rgba(200,16,46,.35);margin-top:14px;padding-top:14px}
-.tab b{display:block;color:var(--red);font-size:16px;margin-bottom:6px}
+.tab{margin-top:16px;padding:16px 14px;background:#fff5f0;border-radius:var(--r-sm);border:1px dashed rgba(200,16,46,.35)}
+.tab h2{color:var(--red);font-size:16px;margin:0 0 6px}
 .tab p{margin:0;font-size:15.5px;line-height:2}
-.src{display:inline-block;margin-top:12px;font-size:12.5px;color:#9a5a5a;text-decoration:none;border-bottom:1px dotted}
+.src{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin-top:8px;font-size:13px;color:var(--ink-2);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px}
 .btns{width:min(88vw,430px);display:flex;flex-direction:column;gap:10px}
-.b{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;cursor:pointer}
-.b1{background:var(--red);color:#fff;box-shadow:0 6px 0 #8e0b20}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:var(--r-md);padding:14px 16px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.b1{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red-d)}
+.b1:hover{background:#b30e29}.b1:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
 .b2{background:#fff;color:var(--red);border:2px solid var(--red)}
-.b3{background:transparent;color:#7a3434;font-size:14px;padding:6px}
-.foot{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:700;color:var(--red)}
+.b2:hover{background:#fff1ee}
+.b3{background:rgba(255,255,255,.85);color:var(--ink-2);font-size:14.5px;min-height:44px;padding:10px;width:max-content;align-self:center;border-radius:30px;padding-inline:18px}
+.b3:hover{color:var(--red)}
+.foot{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);padding:6px 14px 6px 6px;border-radius:30px;font-size:13px;font-weight:700;color:var(--red);margin-top:6px;text-decoration:none}
 .foot img{width:30px;height:30px}
 /* overlay */
-#ov{position:fixed;inset:0;background:rgba(40,8,10,.82);display:none;z-index:9;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
-#ov img{max-height:72vh;max-width:88vw;border-radius:10px;box-shadow:0 10px 40px #000}
+#ov{position:fixed;inset:0;background:rgba(42,10,20,.88);display:none;z-index:9;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#ov img{max-height:70vh;max-width:88vw;border-radius:var(--r-sm);box-shadow:0 10px 40px #000}
 #ov p{color:#fff;margin:0;font-size:15px;text-align:center;line-height:1.9}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#3b1618;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:.3s;z-index:10;pointer-events:none}
+#toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:.3s;z-index:10;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
 </style></head>
 <body>
-<section id="gift" class="screen">
-  <div class="brand"><img src="logo.png" alt="لوگوی هنرستان آینده برتر"><span>هنرستان آینده برتر</span></div>
-  <h1>یه هدیه‌ی یلدایی برات داریم 🎁</h1>
-  <p class="sub">بلندترین شب سال، یه فال حافظ برات کنار گذاشتیم.<br>اول یه نیت کن، بعد پاکت رو باز کن.</p>
-  <div class="env" id="env" role="button" aria-label="باز کردن پاکت">
-    <svg class="back" viewBox="0 0 300 210"><rect x="0" y="0" width="300" height="210" rx="10" fill="#a80d27"/></svg>
-    <div class="letter">فال حافظ تو ✨</div>
-    <svg class="front" viewBox="0 0 300 210"><path d="M0 70 L150 140 L300 70 L300 200 Q300 210 290 210 L10 210 Q0 210 0 200 Z" fill="#c8102e"/><path d="M0 210 L130 128 M300 210 L170 128" stroke="#a80d27" stroke-width="2"/><path d="M0 205 L150 120 L300 205" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/></svg>
-    <svg class="flap" viewBox="0 0 300 130" preserveAspectRatio="none"><path d="M0 8 Q0 0 10 0 L290 0 Q300 0 300 8 L150 128 Z" fill="#e23a45"/><path d="M8 6 L150 118 L292 6" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="5 5"/></svg>
-    <svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#8e0b20"/><circle cx="50" cy="50" r="38" fill="none" stroke="#e8a3a0" stroke-width="2" stroke-dasharray="3 4"/>
-      <circle cx="50" cy="56" r="19" fill="#fff1e8"/><path d="M41 38 L44 31 L47 36 L50 29 L53 36 L56 31 L59 38 Z" fill="#fff1e8"/><circle cx="45" cy="54" r="2.6" fill="#c8102e"/><circle cx="53" cy="52" r="2.6" fill="#c8102e"/><circle cx="50" cy="60" r="2.6" fill="#c8102e"/><circle cx="56" cy="60" r="2.4" fill="#c8102e"/><circle cx="44" cy="62" r="2.4" fill="#c8102e"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="i-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+</svg>
+
+<main>
+<section id="gift" class="screen" aria-labelledby="h">
+  <span class="moon" aria-hidden="true"></span>
+  <span class="seeds" aria-hidden="true"></span>
+  <div class="brand"><img src="logo.png" alt="" width="40" height="40"><span>هنرستان آینده برتر</span></div>
+  <p class="eyebrow">شب یلدا ۱۴۰۵</p>
+  <h1 id="h">یه هدیه‌ی <em>یلدایی</em> برات داریم</h1>
+  <p class="sub">توی بلندترین شب سال، یه فال حافظ برات کنار گذاشتیم.<br>اول یه نیت کن، بعد پاکت رو باز کن.</p>
+  <div class="stage">
+    <button type="button" class="env" id="env" aria-label="باز کردن پاکت و دیدن فال" style="background:none;border:0;padding:0">
+      <svg class="back" viewBox="0 0 300 210" aria-hidden="true"><rect x="0" y="0" width="300" height="210" rx="10" fill="#a80d27"/></svg>
+      <span class="letter" aria-hidden="true">فال حافظِ تو</span>
+      <svg class="front" viewBox="0 0 300 210" aria-hidden="true"><path d="M0 70 L150 140 L300 70 L300 200 Q300 210 290 210 L10 210 Q0 210 0 200 Z" fill="#c8102e"/><path d="M0 210 L130 128 M300 210 L170 128" stroke="#a80d27" stroke-width="2"/><path d="M0 205 L150 120 L300 205" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/></svg>
+      <svg class="flap" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q0 0 10 0 L290 0 Q300 0 300 8 L150 128 Z" fill="#e23a45"/><path d="M8 6 L150 118 L292 6" fill="none" stroke="rgba(242,196,109,.55)" stroke-width="1.5" stroke-dasharray="5 5"/></svg>
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#c9963c"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff1d6" stroke-width="2" stroke-dasharray="3 4"/>
+        <circle cx="50" cy="56" r="19" fill="#8e0b20"/><path d="M41 38 L44 31 L47 36 L50 29 L53 36 L56 31 L59 38 Z" fill="#8e0b20"/><circle cx="45" cy="54" r="2.6" fill="#f2c46d"/><circle cx="53" cy="52" r="2.6" fill="#f2c46d"/><circle cx="50" cy="60" r="2.6" fill="#f2c46d"/><circle cx="56" cy="60" r="2.4" fill="#f2c46d"/><circle cx="44" cy="62" r="2.4" fill="#f2c46d"/></svg>
+    </button>
   </div>
-  <div class="hint">👆 روی پاکت بزن</div>
+  <button type="button" class="cta" id="open"><svg class="ico" aria-hidden="true"><use href="#i-env"/></svg>باز کردن پاکت</button>
+  <ol class="steps" aria-label="مراحل">
+    <li><b>۱</b>نیت کن</li><li><b>۲</b>پاکت رو باز کن</li><li><b>۳</b>استوری کن</li>
+  </ol>
 </section>
 
-<section id="fal" class="screen">
-  <div class="bgimg"></div>
+<section id="fal" class="screen" aria-label="فال تو">
+  <div class="bgimg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="card" id="card"></div>
+    <article class="card" id="card" aria-live="polite"></article>
     <div class="btns">
-      <button class="b b1" id="save">📸 ذخیره‌ی فالم برای استوری</button>
-      <button class="b b2" id="share">🎁 این هدیه رو برای دوستت بفرست</button>
-      <button class="b b3" id="again">یه نیت دیگه دارم ↻</button>
+      <button class="b b1" id="save"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg>ذخیره‌ی فالم برای استوری</button>
+      <button class="b b2" id="share"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>این هدیه رو برای دوستت بفرست</button>
+      <button class="b b3" id="again"><svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-redo"/></svg>یه نیت دیگه دارم</button>
     </div>
-    <div class="foot"><img src="logo.png" alt="">هنرستان آینده برتر · <bdi dir="ltr">@future.art.academy</bdi></div>
+    <a class="foot" href="https://instagram.com/future.art.academy" target="_blank" rel="noopener"><img src="logo.png" alt="" width="30" height="30">هنرستان آینده برتر · <bdi dir="ltr">@future.art.academy</bdi></a>
   </div>
 </section>
-<div id="ov"><img id="ovimg" alt="فال من"><p>انگشتت رو روی عکس نگه دار و «ذخیره» یا «Save» رو بزن،<br>بعد استوریش کن و ما رو تگ کن 🤍</p><button class="b b2" id="ovc">بستن</button></div>
-<div id="toast"></div>
+</main>
+<div id="ov" role="dialog" aria-modal="true" aria-label="عکس فال برای استوری"><img id="ovimg" alt="عکس فال من برای استوری"><p>انگشتت رو روی عکس نگه دار و «ذخیره» یا «Save» رو بزن؛<br>بعد استوریش کن و ما رو تگ کن 🤍</p><button class="b b2" id="ovc" style="min-width:140px">بستن</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 const FAL=[{"n": 255, "url": "https://ganjoor.net/hafez/ghazal/sh255", "v": ["یوسف گم گشته بازآید به کنعان، غم مخور", "کلبهٔ احزان شود روزی گلستان، غم مخور", "ای دل غمدیده، حالت به شود، دل بد مکن", "وین سر شوریده باز آید به سامان غم مخور", "گر بهار عمر باشد باز بر تخت چمن", "چتر گل در سر کشی، ای مرغ خوشخوان غم مخور", "دور گردون گر دو روزی بر مراد ما نرفت", "دائما یکسان نباشد حال دوران غم مخور"], "t": "غصه نخور؛ چیزی که دلت براش تنگ شده یا کاری که گره خورده، دوباره سر جاش برمی‌گرده. یه کم صبر کن، این روزها تموم می‌شن."}, {"n": 184, "url": "https://ganjoor.net/hafez/ghazal/sh184", "v": ["دوش دیدم که ملایک در میخانه زدند", "گل آدم بسرشتند و به پیمانه زدند", "ساکنان حرم ستر و عفاف ملکوت", "با من راه نشین بادهٔ مستانه زدند", "آسمان بار امانت نتوانست کشید", "قرعهٔ کار به نام من دیوانه زدند", "جنگ هفتاد و دو ملت همه را عذر بنه", "چون ندیدند حقیقت ره افسانه زدند"], "t": "یه لطف بزرگ در راهه. کاری که فکر می‌کنی از عهده‌ش برنمیای، به تو سپرده شده چون لیاقتش رو داری."}, {"n": 374, "url": "https://ganjoor.net/hafez/ghazal/sh374", "v": ["بیا تا گل برافشانیم و می در ساغر اندازیم", "فلک را سقف بشکافیم و طرحی نو دراندازیم", "اگر غم لشکر انگیزد که خون عاشقان ریزد", "من و ساقی به هم تازیم و بنیادش براندازیم", "شراب ارغوانی را گلاب اندر قدح ریزیم", "نسیم عطرگردان را شکر در مجمر اندازیم", "چو در دست است رودی خوش بزن مطرب سرودی خوش", "که دست افشان غزل خوانیم و پاکوبان سر اندازیم"], "t": "وقت یه شروع تازه‌ست. غصه‌ها رو کنار بذار و با دوستات یه طرح نو بریز؛ قراره کار قشنگی بکنید."}, {"n": 166, "url": "https://ganjoor.net/hafez/ghazal/sh166", "v": ["روز هجران و شب فرقت یار آخر شد", "زدم این فال و گذشت اختر و کار آخر شد", "آن همه ناز و تنعم که خزان می‌فرمود", "عاقبت در قدم باد بهار آخر شد", "شکر ایزد که به اقبال کله گوشهٔ گل", "نخوت باد دی و شوکت خار آخر شد", "صبح امید که بد معتکف پردهٔ غیب", "گو برون آی که کار شب تار آخر شد"], "t": "دوره‌ی سختی و انتظار تموم شده. فالت می‌گه شادی و خبرهای خوب پشت دره."}, {"n": 239, "url": "https://ganjoor.net/hafez/ghazal/sh239", "v": ["رسید مژده که آمد بهار و سبزه دمید", "وظیفه گر برسد، مصرفش گل است و نبید", "صفیر مرغ برآمد، بط شراب کجاست؟", "فغان فتاد به بلبل، نقاب گل که کشید؟", "ز میوه‌های بهشتی چه ذوق دریابد", "هر آن که سیب زنخدان شاهدی نگزید", "مکن ز غصه شکایت که در طریق طلب", "به راحتی نرسید آن که زحمتی نکشید"], "t": "بهار زندگیت داره می‌رسه. یه خبر خوش تو راهه؛ ازش لذت ببر و فرصت رو از دست نده."}, {"n": 167, "url": "https://ganjoor.net/hafez/ghazal/sh167", "v": ["ستاره‌ای بدرخشید و ماه مجلس شد", "دل رمیدهٔ ما را رفیق و مونس شد", "نگار من که به مکتب نرفت و خط ننوشت", "به غمزه مسئله‌آموز صد مدرس شد", "به بوی او دل بیمار عاشقان چو صبا", "فدای عارض نسرین و چشم نرگس شد", "به صدر مصطبه‌ام می‌نشاند اکنون دوست", "گدای شهر نگه کن که میر مجلس شد"], "t": "یه آدم یا یه اتفاق تازه قراره دنیات رو روشن کنه. حواست باشه، همین روزها می‌درخشه."}, {"n": 4, "url": "https://ganjoor.net/hafez/ghazal/sh4", "v": ["صبا به لطف بگو آن غزال رعنا را", "که سر به کوه و بیابان تو داده‌ای ما را", "شکرفروش که عمرش دراز باد چرا", "تفقدی نکند طوطی شکرخا را", "غرور حسنت اجازت مگر نداد ای گل؟", "که پرسشی نکنی عندلیب شیدا را", "به خلق و لطف توان کرد صید اهل نظر", "به بند و دام نگیرند مرغ دانا را"], "t": "مهربونی کلید کارته. با لطف و حرف خوب دل‌ها رو به دست میاری و چیزی که می‌خوای هم بهت می‌رسه."}, {"n": 187, "url": "https://ganjoor.net/hafez/ghazal/sh187", "v": ["دلا بسوز که سوز تو کارها بکند", "نیاز نیم شبی دفع صد بلا بکند", "عتاب یار پری چهره عاشقانه بکش", "که یک کرشمه تلافی صد جفا بکند", "ز ملک تا ملکوتش حجاب بردارند", "هر آن که خدمت جام جهان نما بکند", "طبیب عشق مسیحا دم است و مشفق، لیک", "چو درد در تو نبیند که را دوا بکند؟"], "t": "تلاش و دل‌سوزی‌ت بی‌نتیجه نمی‌مونه. ادامه بده؛ پشتکارت گره‌ها رو باز می‌کنه."}, {"n": 130, "url": "https://ganjoor.net/hafez/ghazal/sh130", "v": ["سحر بلبل حکایت با صبا کرد", "که عشق روی گل با ما چه‌ها کرد", "از آن رنگ رخم، خون در دل افتاد", "وز آن گلشن، به خارم مبتلا کرد", "غلام همت آن نازنینم", "که کار خیر بی روی و ریا کرد", "من از بیگانگان دیگر ننالم", "که با من هر چه کرد آن آشنا کرد"], "t": "حرف دلت رو به کسی که بهش اعتماد داری بزن. همین صحبت حالت رو بهتر می‌کنه و راه رو نشونت می‌ده."}, {"n": 152, "url": "https://ganjoor.net/hafez/ghazal/sh152", "v": ["در ازل پرتو حسنت ز تجلی دم زد", "عشق پیدا شد و آتش به همه عالم زد", "جلوه‌ای کرد رخت دید ملک عشق نداشت", "عین آتش شد از این غیرت و بر آدم زد", "عقل می‌خواست کز آن شعله چراغ افروزد", "برق غیرت بدرخشید و جهان برهم زد", "مدعی خواست که آید به تماشاگه راز", "دست غیب آمد و بر سینهٔ نامحرم زد"], "t": "عشق و استعدادی که توی وجودته از اول همراهت بوده. بهش اعتماد کن؛ می‌تونی دور و برت رو روشن کنی."}, {"n": 231, "url": "https://ganjoor.net/hafez/ghazal/sh231", "v": ["گفتم غم تو دارم گفتا غمت سر آید", "گفتم که ماه من شو گفتا اگر برآید", "گفتم ز مهرورزان رسم وفا بیاموز", "گفتا ز خوبرویان این کار کمتر آید", "گفتم که بر خیالت راه نظر ببندم", "گفتا که شب رو است او از راه دیگر آید", "گفتم که بوی زلفت گمراه عالمم کرد", "گفتا اگر بدانی هم اوت رهبر آید"], "t": "غمت تموم می‌شه، این قول حافظه. جواب سؤالی که تو دلته، با یه کم صبر می‌رسه."}, {"n": 327, "url": "https://ganjoor.net/hafez/ghazal/sh327", "v": ["مرا عهدیست با جانان که تا جان در بدن دارم", "هواداران کویش را چو جان خویشتن دارم", "صفای خلوت خاطر از آن شمع چگل جویم", "فروغ چشم و نور دل از آن ماه ختن دارم", "به کام و آرزوی دل چو دارم خلوتی حاصل", "چه فکر از خبث بدگویان، میان انجمن دارم", "مرا در خانه سروی هست کاندر سایهٔ قدش", "فراغ از سرو بستانی و شمشاد چمن دارم"], "t": "به عهد و هدفت وفادار بمون. آدم‌هایی که پای قولشون می‌مونن، آخرش به آرزوشون می‌رسن."}, {"n": 94, "url": "https://ganjoor.net/hafez/ghazal/sh94", "v": ["زان یار دلنوازم شکریست با شکایت", "گر نکته دان عشقی بشنو تو این حکایت", "بی مزد بود و منت هر خدمتی که کردم", "یا رب مباد کس را مخدوم بی عنایت", "رندان تشنه لب را آبی نمی‌دهد کس", "گویی ولی شناسان رفتند از این ولایت", "در زلف چون کمندش ای دل مپیچ کانجا", "سرها بریده بینی بی جرم و بی جنایت"], "t": "از کسی که دوستش داری دلخوری کوچیکی داری؟ با زبون خوش بهش بگو؛ رابطه‌تون از قبل هم شیرین‌تر می‌شه."}, {"n": 125, "url": "https://ganjoor.net/hafez/ghazal/sh125", "v": ["شاهد آن نیست که مویی و میانی دارد", "بندهٔ طلعت آن باش که آنی دارد", "شیوهٔ حور و پری گر چه لطیف است ولی", "خوبی آن است و لطافت که فلانی دارد", "چشمهٔ چشم مرا ای گل خندان دریاب", "که به امید تو خوش آب روانی دارد", "گوی خوبی که برد از تو؟ که خورشید آن جا", "نه سواریست که در دست عنانی دارد"], "t": "زیبایی واقعی به ظاهر نیست، به اون «آن» خاصیه که فقط تو داری. همونو پررنگ کن."}, {"n": 86, "url": "https://ganjoor.net/hafez/ghazal/sh86", "v": ["ساقی بیا که یار ز رخ پرده برگرفت", "کار چراغ خلوتیان باز درگرفت", "آن شمع سرگرفته دگر چهره برفروخت", "وین پیر سالخورده جوانی ز سر گرفت", "آن عشوه داد عشق که مفتی ز ره برفت", "وان لطف کرد دوست که دشمن حذر گرفت", "زنهار از آن عبارت شیرین دلفریب", "گویی که پستهٔ تو سخن در شکر گرفت"], "t": "پرده کنار رفته و همه‌چی داره روشن می‌شه. کاری که منتظرش بودی داره راه میفته؛ آماده باش."}, {"n": 246, "url": "https://ganjoor.net/hafez/ghazal/sh246", "v": ["عید است و آخر گل و یاران در انتظار", "ساقی به روی شاه ببین ماه و می بیار", "دل برگرفته بودم از ایام گل، ولی", "کاری بکرد همت پاکان روزه دار", "دل در جهان مبند و به مستی سؤال کن", "از فیض جام و قصهٔ جمشید کامگار", "جز نقد جان به دست ندارم شراب کو؟", "کان نیز بر کرشمهٔ ساقی کنم نثار"], "t": "روزهای شاد نزدیکه و دوستات منتظرتن. از کنار هم بودن لذت ببر؛ این لحظه‌ها تکرار نمی‌شن."}, {"n": 3, "url": "https://ganjoor.net/hafez/ghazal/sh3", "v": ["اگر آن ترک شیرازی به دست آرد دل ما را", "به خال هندویش بخشم سمرقند و بخارا را", "بده ساقی می باقی که در جنت نخواهی یافت", "کنار آب رکن آباد و گلگشت مصلا را", "فغان کاین لولیان شوخ شیرین‌کار شهرآشوب", "چنان بردند صبر از دل که ترکان خوان یغما را", "ز عشق ناتمام ما جمال یار مستغنی است", "به آب و رنگ و خال و خط چه حاجت روی زیبا را؟"], "t": "یه آدم یا یه آرزو برات خیلی عزیزه و حاضری براش از خیلی چیزها بگذری. دلت رو دنبال کن، ولی عقلت رو هم همراهت ببر."}, {"n": 5, "url": "https://ganjoor.net/hafez/ghazal/sh5", "v": ["دل می‌رود ز دستم صاحب‌دلان خدا را", "دردا که راز پنهان خواهد شد آشکارا", "کشتی‌شکستگانیم ای باد شرطه برخیز", "باشد که باز بینم دیدار آشنا را", "ده‌روزه مهر گردون، افسانه است و افسون", "نیکی به جای یاران فرصت شمار یارا", "در حلقهٔ گل‌ و مل خوش خواند دوش بلبل", "هات الصبوح هبوا یا ایها السکارا"], "t": "دلت پیش یه آدم یا یه آرزو گیر کرده. حرفش رو بزن و از دوستای دلسوزت کمک بگیر؛ تنها نیستی."}, {"n": 12, "url": "https://ganjoor.net/hafez/ghazal/sh12", "v": ["ای فروغ ماه حسن، از روی رخشان شما", "آبروی خوبی از چاه زنخدان شما", "عزم دیدار تو دارد جان بر لب آمده", "باز گردد یا برآید؟ چیست فرمان شما؟", "کس به دور نرگست طرفی نبست از عافیت", "به که نفروشند مستوری به مستان شما", "بخت خواب آلود ما بیدار خواهد شد مگر", "زان که زد بر دیده آبی، روی رخشان شما"], "t": "یکی دلش برات تنگه و منتظر یه پیام یا یه احوال‌پرسیه. اون قدم کوچیک رو بردار."}, {"n": 126, "url": "https://ganjoor.net/hafez/ghazal/sh126", "v": ["جان بی جمال جانان میل جهان ندارد", "هر کس که این ندارد حقا که آن ندارد", "با هیچ کس نشانی زان دلستان ندیدم", "یا من خبر ندارم یا او نشان ندارد", "هر شبنمی در این ره صد بحر آتشین است", "دردا که این معما شرح و بیان ندارد", "سرمنزل فراغت نتوان ز دست دادن", "ای ساروان فروکش کاین ره کران ندارد"], "t": "بدون چیزی که عاشقشی، هیچی مزه نمی‌ده. هدفت رو پیدا کردی؛ با تمام وجود دنبالش برو."}, {"n": 87, "url": "https://ganjoor.net/hafez/ghazal/sh87", "v": ["حسنت به اتفاق ملاحت جهان گرفت", "آری به اتفاق، جهان می‌توان گرفت", "افشای راز خلوتیان خواست کرد شمع", "شکر خدا که سر دلش در زبان گرفت", "زین آتش نهفته که در سینهٔ من است", "خورشید شعله‌ایست که در آسمان گرفت", "می‌خواست گل که دم زند از رنگ و بوی دوست", "از غیرت صبا نفسش در دهان گرفت"], "t": "هنر و خوبی‌ت داره دیده می‌شه و اسمت قراره سر زبون‌ها بیفته. به خودت افتخار کن."}, {"n": 233, "url": "https://ganjoor.net/hafez/ghazal/sh233", "v": ["دست از طلب ندارم تا کام من برآید", "یا تن رسد به جانان یا جان ز تن برآید", "بگشای تربتم را بعد از وفات و بنگر", "کز آتش درونم دود از کفن برآید", "بنمای رخ که خلقی واله شوند و حیران", "بگشای لب که فریاد از مرد و زن برآید", "جان بر لب است و حسرت در دل که از لبانش", "نگرفته هیچ کامی جان از بدن برآید"], "t": "تا به خواسته‌ت نرسیدی کوتاه نیا. پیام فالت روشنه: پشتکار جواب می‌ده."}, {"n": 164, "url": "https://ganjoor.net/hafez/ghazal/sh164", "v": ["نفس باد صبا مشک فشان خواهد شد", "عالم پیر دگرباره جوان خواهد شد", "ارغوان جام عقیقی به سمن خواهد داد", "چشم نرگس به شقایق نگران خواهد شد", "این تطاول که کشید از غم هجران بلبل", "تا سراپردهٔ گل نعره زنان خواهد شد", "گر ز مسجد به خرابات شدم خرده مگیر", "مجلس وعظ دراز است و زمان خواهد شد"], "t": "دنیا داره رنگ عوض می‌کنه و روزهای سبز تو راهه. خودت رو برای یه تغییر خوب آماده کن."}, {"n": 9, "url": "https://ganjoor.net/hafez/ghazal/sh9", "v": ["رونق عهد شباب است دگر بستان را", "می‌رسد مژدهٔ گل بلبل خوش الحان را", "ای صبا گر به جوانان چمن باز رسی", "خدمت ما برسان سرو و گل و ریحان را", "گر چنین جلوه کند مغبچهٔ باده فروش", "خاک‌روب در میخانه کنم مژگان را", "ای که بر مه کشی از عنبر سارا چوگان", "مضطرب حال مگردان، من سرگردان را"], "t": "جوونی و انرژیت بزرگ‌ترین سرمایه‌ته. همین حالا دست به کار شو؛ بهترین وقت همین الانه."}, {"n": 143, "url": "https://ganjoor.net/hafez/ghazal/sh143", "v": ["سال‌ها دل طلب جام جم از ما می‌کرد", "وآنچه خود داشت ز بیگانه تمنا می‌کرد", "گوهری کز صدف کون و مکان بیرون است", "طلب از گمشدگان لب دریا می‌کرد", "مشکل خویش بر پیر مغان بردم دوش", "کو به تأیید نظر حل معما می‌کرد", "دیدمش خرم و خندان قدح باده به دست", "و اندر آن آینه صد گونه تماشا می‌کرد"], "t": "چیزی که دنبالشی بیرون از تو نیست، توی وجود خودته. به خودت اعتماد کن."}, {"n": 481, "url": "https://ganjoor.net/hafez/ghazal/sh481", "v": ["بشنو این نکته که خود را ز غم آزاده کنی", "خون خوری گر طلب روزی ننهاده کنی", "آخرالامر گل کوزه گران خواهی شد", "حالیا فکر سبو کن که پر از باده کنی", "گر از آن آدمیانی که بهشتت هوس است", "عیش با آدمی ای چند پری زاده کنی", "تکیه بر جای بزرگان نتوان زد به گزاف", "مگر اسباب بزرگی همه آماده کنی"], "t": "غصه‌ی چیزهایی که دست تو نیست رو نخور. سبک‌بال باش؛ شادی‌ت راه‌ها رو باز می‌کنه."}, {"n": 162, "url": "https://ganjoor.net/hafez/ghazal/sh162", "v": ["خوش آمد گل وز آن خوشتر نباشد", "که در دستت به جز ساغر نباشد", "زمان خوشدلی دریاب و در یاب", "که دایم در صدف گوهر نباشد", "غنیمت دان و می خور در گلستان", "که گل تا هفتهٔ دیگر نباشد", "ایا پرلعل کرده جام زرین", "ببخشا بر کسی کش زر نباشد"], "t": "حال خوب در راهه. دلت رو به شادی‌های ساده بسپار و از همین لحظه لذت ببر."}, {"n": 232, "url": "https://ganjoor.net/hafez/ghazal/sh232", "v": ["بر سر آنم که گر ز دست برآید", "دست به کاری زنم که غصه سر آید", "خلوت دل نیست جای صحبت اضداد", "دیو چو بیرون رود، فرشته درآید", "صحبت حکام ظلمت شب یلداست", "نور ز خورشید جوی بو که برآید", "بر در ارباب بی‌مروت دنیا", "چند نشینی که خواجه کی به درآید"], "t": "نیت خیری تو دلته؛ انجامش بده. هم خودت خوشحال می‌شی، هم دل یکی دیگه شاد می‌شه."}, {"n": 330, "url": "https://ganjoor.net/hafez/ghazal/sh330", "v": ["تو همچو صبحی و من شمع خلوت سحرم", "تبسمی کن و جان بین که چون همی‌سپرم", "چنین که در دل من داغ زلف سرکش توست", "بنفشه زار شود تربتم چو درگذرم", "بر آستان مرادت گشاده‌ام در چشم", "که یک نظر فکنی، خود فکندی از نظرم", "چه شکر گویمت ای خیل غم، عفاک الله", "که روز بی‌کسی آخر نمی‌روی ز سرم"], "t": "کسی هست که حضورش مثل صبح تو زندگیته. قدرش رو بدون و بهش بگو چقدر برات مهمه."}, {"n": 454, "url": "https://ganjoor.net/hafez/ghazal/sh454", "v": ["ز کوی یار می‌آید نسیم باد نوروزی", "از این باد ار مدد خواهی چراغ دل برافروزی", "چو گل گر خرده‌ای داری خدا را صرف عشرت کن", "که قارون را غلط‌ها داد سودای زراندوزی", "ز جام گل دگر بلبل چنان مست می لعل است", "که زد بر چرخ فیروزه صفیر تخت فیروزی", "به صحرا رو که از دامن غبار غم بیفشانی", "به گلزار آی کز بلبل غزل گفتن بیاموزی"], "t": "نسیم خبرهای خوب داره می‌وزه. فرصتی که میاد رو غنیمت بشمار؛ مثل نوروز، یه شروع تازه‌ست."}, {"n": 81, "url": "https://ganjoor.net/hafez/ghazal/sh81", "v": ["صبحدم مرغ چمن با گل نوخاسته گفت", "ناز کم کن که در این باغ، بسی چون تو شکفت", "گل بخندید که از راست نرنجیم ولی", "هیچ عاشق سخن سخت به معشوق نگفت", "گر طمع داری از آن جام مرصع می لعل", "ای بسا در که به نوک مژه‌ات باید سفت", "تا ابد بوی محبت به مشامش نرسد", "هر که خاک در میخانه به رخساره نرفت"], "t": "یه کم فروتنی کارت رو جلو می‌بره. هر کسی چیزی برای یاد دادن داره؛ گوش کن و یاد بگیر."}, {"n": 193, "url": "https://ganjoor.net/hafez/ghazal/sh193", "v": ["در نظربازی ما بی‌خبران حیرانند", "من چنینم که نمودم دگر ایشان دانند", "عاقلان نقطهٔ پرگار وجودند ولی", "عشق داند که در این دایره سرگردانند", "جلوه گاه رخ او دیدهٔ من تنها نیست", "ماه و خورشید همین آینه می‌گردانند", "عهد ما با لب شیرین دهنان بست خدا", "ما همه بنده و این قوم خداوندانند"], "t": "نگاهت به دنیا با بقیه فرق داره و همین هنر توئه. بذار بقیه تعجب کنن؛ تو راه خودت رو برو."}, {"n": 44, "url": "https://ganjoor.net/hafez/ghazal/sh44", "v": ["کنون که بر کف گل جام بادهٔ صاف است", "به صد هزار زبان بلبلش در اوصاف است", "بخواه دفتر اشعار و راه صحرا گیر", "چه وقت مدرسه و بحث کشف کشاف است؟", "فقیه مدرسه دی مست بود و فتوی داد", "که می حرام، ولی به ز مال اوقاف است", "به درد و صاف تو را حکم نیست خوش درکش", "که هر چه ساقی ما کرد عین الطاف است"], "t": "فصل خوبیه؛ از چیزهای خوبی که داری لذت ببر و کار امروز رو به فردا ننداز."}, {"n": 268, "url": "https://ganjoor.net/hafez/ghazal/sh268", "v": ["گلعذاری ز گلستان جهان ما را بس", "زین چمن سایهٔ آن سرو روان ما را بس", "من و همصحبتی اهل ریا دورم باد", "از گرانان جهان، رطل گران ما را بس", "قصر فردوس به پاداش عمل می‌بخشند", "ما که رندیم و گدا، دیر مغان ما را بس", "بنشین بر لب جوی و گذر عمر ببین", "کاین اشارت ز جهان گذران، ما را بس"], "t": "به داشته‌هات دل خوش کن؛ همین آدم‌ها و چیزهایی که داری، کلی خوشبختی با خودشون آوردن."}, {"n": 456, "url": "https://ganjoor.net/hafez/ghazal/sh456", "v": ["نوبهار است در آن کوش که خوشدل باشی", "که بسی گل بدمد باز و تو در گل باشی", "من نگویم که کنون با که نشین و چه بنوش", "که تو خود دانی اگر زیرک و عاقل باشی", "چنگ در پرده همین می‌دهدت پند ولی", "وعظت آن گاه کند سود که قابل باشی", "در چمن هر ورقی دفتر حالی دگر است", "حیف باشد که ز کار همه غافل باشی"], "t": "نوبهاره و دلت باید شاد باشه. فالت می‌گه حالت رو خوب نگه دار، چون این روزها برنمی‌گردن."}, {"n": 113, "url": "https://ganjoor.net/hafez/ghazal/sh113", "v": ["بنفشه دوش به گل گفت و خوش نشانی داد", "که تاب من به جهان، طرهٔ فلانی داد", "دلم خزانهٔ اسرار بود و دست قضا", "درش ببست و کلیدش به دل ستانی داد", "شکسته وار به درگاهت آمدم، که طبیب", "به مومیایی لطف توام، نشانی داد", "تنش درست و دلش شاد باد و خاطر خوش", "که دست دادش و یاری ناتوانی داد"], "t": "یه خبر یا یه نشونه‌ی خوب تو راهه. حواست به جزئیات اطرافت باشه."}, {"n": 37, "url": "https://ganjoor.net/hafez/ghazal/sh37", "v": ["بیا که قصر امل سخت سست بنیادست", "بیار باده که بنیاد عمر بر بادست", "غلام همت آنم که زیر چرخ کبود", "ز هر چه رنگ تعلق پذیرد آزادست", "چه گویمت که به میخانه دوش مست و خراب", "سروش عالم غیبم چه مژده‌ها دادست", "که ای بلندنظر شاهباز سدره نشین", "نشیمن تو نه این کنج محنت آبادست"], "t": "دل به چیزهای زودگذر نبند. روی کارهایی وقت بذار که ارزش موندن دارن."}];
 const $=s=>document.querySelector(s);
+const FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 let cur=null;
 const frame=new Image();frame.src='frame.webp';const logo=new Image();logo.src='logo.png';
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
 function pick(){let i;do{i=Math.floor(Math.random()*FAL.length)}while(FAL.length>1&&cur&&FAL[i]===cur);cur=FAL[i];
- let h='<div class="kick">هدیه‌ی هنرستان آینده برتر</div><div class="ttl">فال حافظ شب یلدا</div>';
- for(let k=0;k<cur.v.length;k+=2){h+=`<div class="beyt"><p>${cur.v[k]}</p><p>${cur.v[k+1]||''}</p></div>`;if(k+2<cur.v.length)h+='<div class="sep">✦</div>'}
- h+=`<div class="tab"><b>تعبیر فالت</b><p>${cur.t}</p></div><a class="src" href="${cur.url}" target="_blank" rel="noopener">خوندن کامل غزل در گنجور</a>`;
+ let h='<div class="kick">هدیه‌ی هنرستان آینده برتر</div><h2 class="ttl">فال حافظ شب یلدا</h2><div class="num">غزل شماره‌ی '+FA(cur.n)+'</div>';
+ for(let k=0;k<cur.v.length;k+=2){h+=`<div class="beyt"><p>${cur.v[k]}</p><p>${cur.v[k+1]||''}</p></div>`;if(k+2<cur.v.length)h+='<div class="sep" aria-hidden="true">✦</div>'}
+ h+=`<div class="tab"><h2>تعبیر فالت</h2><p>${cur.t}</p></div><a class="src" href="${cur.url}" target="_blank" rel="noopener">متن کامل غزل در گنجور<svg class="ico" aria-hidden="true" style="width:14px;height:14px"><use href="#i-ext"/></svg></a>`;
  $('#card').innerHTML=h}
-$('#env').addEventListener('click',()=>{const e=$('#env');if(e.classList.contains('open'))return;pick();e.classList.add('open');
- setTimeout(()=>{$('#gift').style.transition='opacity .5s';$('#gift').style.opacity=0},1300);
- setTimeout(()=>{$('#gift').style.display='none';$('#fal').style.display='block';scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>$('#fal').classList.add('show')))},1800)});
-$('#again').addEventListener('click',()=>{$('#fal').classList.remove('show');$('#fal').style.display='none';const g=$('#gift');g.style.display='flex';g.style.opacity=1;$('#env').classList.remove('open');scrollTo(0,0)});
-$('#share').addEventListener('click',async()=>{const d={title:'یه هدیه‌ی یلدایی برات دارم 🎁',text:'یه هدیه‌ی یلدایی برات دارم 🎁 اول نیت کن، بعد پاکت رو باز کن:',url:location.href.split('#')[0]};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openEnv(){const e=$('#env');if(e.classList.contains('open'))return;pick();e.classList.add('open');
+ const t1=RM?150:1300,t2=RM?300:1800;
+ setTimeout(()=>{$('#gift').style.transition='opacity .5s';$('#gift').style.opacity=0},t1);
+ setTimeout(()=>{$('#gift').style.display='none';$('#fal').style.display='block';scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#fal').classList.add('show');$('#card').setAttribute('tabindex','-1');$('#card').focus({preventScroll:true})}))},t2)}
+$('#env').addEventListener('click',openEnv);$('#open').addEventListener('click',openEnv);
+$('#again').addEventListener('click',()=>{$('#fal').classList.remove('show');$('#fal').style.display='none';const g=$('#gift');g.style.display='flex';g.style.opacity=1;$('#env').classList.remove('open');scrollTo(0,0);$('#open').focus()});
+$('#share').addEventListener('click',async()=>{const d={title:'یه هدیه‌ی یلدایی برات دارم 🎁',text:'یه هدیه‌ی یلدایی برات دارم 🎁 اول نیت کن، بعد پاکت رو باز کن:',url:location.href.split('#')[0].split('?')[0]};
  try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(d.text+' '+d.url);toast('لینک کپی شد؛ برای دوستت بفرستش 🤍')}catch(e){prompt('این لینک رو کپی کن:',d.url)}});
 function wrap(g,t,maxW){const w=t.split(' ');const L=[];let s='';for(const x of w){const tt=s?s+' '+x:x;if(g.measureText(tt).width>maxW&&s){L.push(s);s=x}else s=tt}if(s)L.push(s);return L}
 function story(){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  g.fillStyle='#fff';g.fillRect(0,0,W,H);const s=Math.max(W/frame.width,H/frame.height);g.drawImage(frame,(W-frame.width*s)/2,(H-frame.height*s)/2,frame.width*s,frame.height*s);
  g.direction='rtl';g.textAlign='center';g.textBaseline='middle';const cw=860,cx=W/2,inner=cw-90;
- // measure
  let fs=40;g.font=`500 ${fs}px V`;for(const v of cur.v){while(g.measureText(v).width>inner&&fs>28){fs--;g.font=`500 ${fs}px V`}}
  g.font='500 34px V';const TL=wrap(g,cur.t,inner);
  const lh=fs*1.85,nb=Math.ceil(cur.v.length/2);const hgt=60+46+40+cur.v.length*lh+(nb-1)*34+40+50+TL.length*58+60;
  const top=Math.max(300,(H-hgt)/2+40);
- g.fillStyle='#fff';g.shadowColor='rgba(120,0,20,.18)';g.shadowBlur=40;g.fillRect(cx-cw/2,top,cw,hgt);g.shadowBlur=0;g.strokeStyle='#c8102e';g.lineWidth=4;g.strokeRect(cx-cw/2,top,cw,hgt);
- let y=top+60;g.fillStyle='#f0645a';g.font='700 28px V';g.fillText('هدیه‌ی هنرستان آینده برتر',cx,y);y+=52;g.fillStyle='#c8102e';g.font='800 46px V';g.fillText('فال حافظ شب یلدا',cx,y);y+=66;
- g.fillStyle='#3b1618';g.font=`500 ${fs}px V`;cur.v.forEach((v,i)=>{g.fillText(v,cx,y);y+=lh;if(i%2&&i<cur.v.length-1){g.fillStyle='#f0645a';g.font='24px V';g.fillText('✦',cx,y-lh*.3);y+=34-lh*.3+lh*.3;g.fillStyle='#3b1618';g.font=`500 ${fs}px V`}});
+ g.fillStyle='#fff';g.shadowColor='rgba(120,0,20,.18)';g.shadowBlur=40;g.beginPath();g.roundRect(cx-cw/2,top,cw,hgt,20);g.fill();g.shadowBlur=0;g.strokeStyle='#c8102e';g.lineWidth=4;g.stroke();
+ let y=top+60;g.fillStyle='#b8352c';g.font='700 28px V';g.fillText('هدیه‌ی هنرستان آینده برتر',cx,y);y+=52;g.fillStyle='#c8102e';g.font='800 46px V';g.fillText('فال حافظ شب یلدا',cx,y);y+=66;
+ g.fillStyle='#3b1618';g.font=`500 ${fs}px V`;cur.v.forEach((v,i)=>{g.fillText(v,cx,y);y+=lh;if(i%2&&i<cur.v.length-1){g.fillStyle='#f0645a';g.font='24px V';g.fillText('✦',cx,y-lh*.3);y+=34;g.fillStyle='#3b1618';g.font=`500 ${fs}px V`}});
  y+=10;g.strokeStyle='rgba(200,16,46,.4)';g.setLineDash([10,10]);g.lineWidth=2;g.beginPath();g.moveTo(cx-cw/2+50,y);g.lineTo(cx+cw/2-50,y);g.stroke();g.setLineDash([]);y+=50;
  g.fillStyle='#c8102e';g.font='800 36px V';g.fillText('تعبیر فالت',cx,y);y+=58;g.fillStyle='#3b1618';g.font='500 34px V';for(const l of TL){g.fillText(l,cx,y);y+=58}
- // logo + handle
  const lw=150;g.fillStyle='#fff';g.beginPath();g.arc(cx,175,lw/2+6,0,7);g.fill();g.drawImage(logo,cx-lw/2,175-lw/2,lw,lw*logo.height/logo.width);
  g.fillStyle='rgba(255,255,255,.94)';const pw=560;g.beginPath();g.roundRect(cx-pw/2,1745,pw,84,42);g.fill();g.fillStyle='#c8102e';g.font='700 32px V';g.direction='ltr';g.fillText('@future.art.academy',cx,1788);g.direction='rtl';
  return c}
 $('#save').addEventListener('click',async()=>{await document.fonts.ready;const c=story();
  c.toBlob(async b=>{const f=new File([b],'fal-yalda.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'فال یلدای من'});return}}catch(e){if(e.name==='AbortError')return}
-  const u=URL.createObjectURL(b);$('#ovimg').src=u;$('#ov').style.display='flex';
+  const u=URL.createObjectURL(b);$('#ovimg').src=u;$('#ov').style.display='flex';$('#ovc').focus();
   if(!/Instagram|FBAN|FBAV/i.test(navigator.userAgent)){const a=document.createElement('a');a.href=u;a.download='fal-yalda.png';document.body.appendChild(a);a.click();a.remove()}
  },'image/png')});
-$('#ovc').addEventListener('click',()=>$('#ov').style.display='none');
+$('#ovc').addEventListener('click',()=>{$('#ov').style.display='none';$('#save').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').style.display==='flex')$('#ovc').click()});
+if(new URLSearchParams(location.search).has('fal'))openEnv();
 </script></body></html>
